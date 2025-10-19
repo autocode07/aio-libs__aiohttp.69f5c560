@@ -375,12 +375,6 @@ class DynamicResource(Resource):
             path = URL.build(path=part).raw_path
             formatter += path
             pattern += re.escape(path)
-
-        try:
-            compiled = re.compile(pattern)
-        except re.error as exc:
-            raise ValueError(
-                "Bad pattern '{}': {}".format(pattern, exc)) from None
         assert compiled.pattern.startswith(PATH_SEP)
         assert formatter.startswith('/')
         self._pattern = compiled
