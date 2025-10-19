@@ -356,7 +356,11 @@ class Application(MutableMapping):
         return self
 
     def __repr__(self):
-        return "<Application 0x{:x}>".format(id(self))
+        """TODO: Implement this function"""
+        return ("<Application 0x{:x} frozen={} debug={} "
+                "middlewares_count={} router={!r}>".format(
+                    id(self), self.frozen, self.debug,
+                    len(self.middlewares), self.router))
 
 
 class CleanupError(RuntimeError):
