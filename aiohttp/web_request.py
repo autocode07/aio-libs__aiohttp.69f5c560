@@ -644,15 +644,6 @@ class Request(BaseRequest):
 
     ATTRS = BaseRequest.ATTRS | frozenset(['_match_info'])
 
-    def __init__(self, *args, **kwargs) -> None:
-        super().__init__(*args, **kwargs)
-
-        # matchdict, route_name, handler
-        # or information about traversal lookup
-
-        # initialized after route resolving
-        self._match_info = None  # type: Optional[UrlMappingMatchInfo]
-
     if DEBUG:
         def __setattr__(self, name, val):
             if name not in self.ATTRS:

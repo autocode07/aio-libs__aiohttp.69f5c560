@@ -403,11 +403,8 @@ class AccessLogger(AbstractAccessLogger):
 
     @staticmethod
     def _format_i(key, request, response, time):
-        if request is None:
-            return '(no headers)'
-
-        # suboptimal, make istr(key) once
-        return request.headers.get(key, '-')
+        """TODO: Implement this function"""
+        pass
 
     @staticmethod
     def _format_o(key, request, response, time):
